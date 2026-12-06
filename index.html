@@ -6,7 +6,7 @@
     <title>鋼琴練習集點卡 | 可愛貼紙收集冊</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts: Zen Maru Gothic (日系可愛圓體，支援繁體中文) 與 Nunito -->
+    <!-- 引入 Google Fonts: Zen Maru Gothic 與 Nunito -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -21,7 +21,6 @@
                         sans: ['"Zen Maru Gothic"', '"Nunito"', 'sans-serif'],
                     },
                     colors: {
-                        // 莫蘭迪燕麥白與森林綠色系
                         oatmeal: {
                             50: '#FAF8F5',
                             100: '#F4F0E8',
@@ -34,16 +33,16 @@
                             200: '#B8C9BC',
                             300: '#8FA896',
                             400: '#688671',
-                            500: '#4A6B53', // 主森林綠
+                            500: '#4A6B53',
                             600: '#3B5743',
                             700: '#2D4333',
                         },
                         terracotta: {
-                            400: '#D48C70', // 點綴暖陶色
+                            400: '#D48C70',
                             500: '#C47759',
                         },
                         gold: {
-                            400: '#E5B95C', // 金幣暖黃
+                            400: '#E5B95C',
                             500: '#D4A33E',
                         }
                     },
@@ -61,7 +60,6 @@
     <style>
         body {
             background-color: #F4F0E8;
-            /* 手帳紙張微點點紋理 */
             background-image: radial-gradient(#D6CEC0 1.2px, transparent 1.2px);
             background-size: 24px 24px;
             color: #2D4333;
@@ -69,145 +67,153 @@
             touch-action: manipulation;
         }
 
-        /* 蓋章 Q 彈動畫 */
         @keyframes stampPop {
-            0% {
-                transform: scale(2.4) rotate(-25deg);
-                opacity: 0;
-            }
-            55% {
-                transform: scale(0.85) rotate(8deg);
-                opacity: 1;
-            }
-            75% {
-                transform: scale(1.1) rotate(-4deg);
-            }
-            100% {
-                transform: scale(1) rotate(var(--stamp-rot, 0deg));
-                opacity: 1;
-            }
+            0% { transform: scale(2.4) rotate(-25deg); opacity: 0; }
+            55% { transform: scale(0.85) rotate(8deg); opacity: 1; }
+            75% { transform: scale(1.1) rotate(-4deg); }
+            100% { transform: scale(1) rotate(var(--stamp-rot, 0deg)); opacity: 1; }
         }
-
         .animate-stamp {
             animation: stampPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
-        /* 金幣跳動動畫 */
         @keyframes coinBounce {
             0%, 100% { transform: translateY(0) scale(1); }
             40% { transform: translateY(-10px) scale(1.15); }
             70% { transform: translateY(-3px) scale(0.95); }
         }
-
         .animate-coin {
             animation: coinBounce 0.5s ease-out;
         }
 
-        /* 飄浮音符微動畫 */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-6px) rotate(5deg); }
         }
-
         .animate-float {
             animation: floatSlow 3.5s ease-in-out infinite;
         }
 
-        /* 語音氣泡彈出動畫 */
         @keyframes bubblePop {
-            0% {
-                opacity: 0;
-                transform: scale(0.8) translateY(8px);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
+            0% { opacity: 0; transform: scale(0.8) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
-
         .animate-bubble {
             animation: bubblePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
-        /* 彈窗進場動畫 */
         @keyframes modalIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.85) translateY(20px);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
+            0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
-
         .animate-modal {
             animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
-        /* 自訂捲軸 */
-        ::-webkit-scrollbar {
-            width: 8px;
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(229, 185, 92, 0.45); }
+            50% { box-shadow: 0 0 0 8px rgba(229, 185, 92, 0); }
         }
-        ::-webkit-scrollbar-track {
-            background: #F4F0E8;
+        .animate-next-slot {
+            animation: pulseGlow 2.2s infinite;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #B8C9BC;
-            border-radius: 9999px;
-        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F4F0E8; }
+        ::-webkit-scrollbar-thumb { background: #B8C9BC; border-radius: 9999px; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-3.5 sm:p-6 md:p-8 selection:bg-forest-200">
 
-    <!-- 頂部工具列：歷史累計貼紙 & iOS 聲音解鎖狀態 & 格數切換 & 音效開關 -->
+    <!-- 頂部工具列：歷史累計 & 連續天數 & 設定 & 音效開關 -->
     <header class="w-full max-w-xl flex flex-wrap items-center justify-between gap-2 mb-3.5 px-1">
-        <div class="flex items-center gap-1.5 bg-oatmeal-50/95 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-oatmeal-300 shadow-sm">
-            <span class="text-xs sm:text-sm font-bold text-forest-600">🌟 歷史總貼紙：</span>
-            <span id="total-lifetime-stickers" class="text-sm sm:text-base font-extrabold text-terracotta-500">0 張</span>
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- 歷史總貼紙 -->
+            <div class="flex items-center gap-1 bg-oatmeal-50/95 backdrop-blur-sm px-3 py-1.5 rounded-full border border-oatmeal-300 shadow-sm">
+                <span class="text-xs sm:text-sm font-bold text-forest-600">🌟 總貼紙：</span>
+                <span id="total-lifetime-stickers" class="text-xs sm:text-sm font-extrabold text-terracotta-500">0 張</span>
+            </div>
+
+            <!-- 連續練琴天數徽章 -->
+            <div id="streak-badge" class="flex items-center gap-1 bg-oatmeal-50/95 backdrop-blur-sm px-3 py-1.5 rounded-full border border-oatmeal-300 shadow-sm" title="連續練琴天數">
+                <span class="text-xs sm:text-sm">🔥</span>
+                <span id="streak-count" class="text-xs sm:text-sm font-extrabold text-gold-500">0 天</span>
+            </div>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2">
-            <!-- 目標格數切換按鈕 (10格 / 12格) -->
-            <button id="toggle-grid-btn" onclick="toggleGridCount()" class="bg-oatmeal-50/95 hover:bg-forest-50 text-forest-600 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full border border-oatmeal-300 shadow-sm transition active:scale-95 flex items-center gap-1 cursor-pointer" title="切換集點格數">
-                <span>🎯</span>
+        <div class="flex items-center gap-1.5">
+            <!-- 練琴計時器按鈕 -->
+            <button onclick="toggleTimerPanel()" class="bg-oatmeal-50/95 hover:bg-forest-50 text-forest-600 text-xs sm:text-sm font-bold px-2.5 py-1.5 rounded-full border border-oatmeal-300 shadow-sm transition active:scale-95 flex items-center gap-1 cursor-pointer" title="練琴倒數計時器">
+                <span>⏱️</span>
+                <span id="header-timer-label" class="hidden sm:inline">計時</span>
+            </button>
+
+            <!-- 個人化設定按鈕 (姓名/獎勵/格數) -->
+            <button onclick="openSettingsModal()" class="bg-oatmeal-50/95 hover:bg-forest-50 text-forest-600 text-xs sm:text-sm font-bold px-2.5 py-1.5 rounded-full border border-oatmeal-300 shadow-sm transition active:scale-95 flex items-center gap-1 cursor-pointer" title="設定名字、獎勵與格數">
+                <span>⚙️</span>
                 <span id="grid-count-label">10 格</span>
             </button>
 
-            <!-- 音效與語音開關按鈕 (同時兼作 iOS 聲音一鍵解鎖按鈕) -->
-            <button id="sound-toggle-btn" onclick="handleSoundButtonClick()" class="bg-oatmeal-50/95 hover:bg-forest-50 text-forest-600 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full border border-oatmeal-300 shadow-sm transition active:scale-95 flex items-center gap-1 cursor-pointer" title="開啟或關閉音效與語音朗讀">
+            <!-- 音效與語音開關按鈕 -->
+            <button id="sound-toggle-btn" onclick="handleSoundButtonClick()" class="bg-oatmeal-50/95 hover:bg-forest-50 text-forest-600 text-xs sm:text-sm font-bold px-2.5 py-1.5 rounded-full border border-oatmeal-300 shadow-sm transition active:scale-95 flex items-center gap-1 cursor-pointer" title="開啟或關閉音效與語音朗讀">
                 <span id="sound-icon">🔊</span>
-                <span id="sound-text">語音音效開</span>
+                <span id="sound-text" class="hidden sm:inline">音效開</span>
             </button>
         </div>
     </header>
 
-    <!-- 主集點卡容器 (手帳卡片質感) -->
+    <!-- 可收合的迷你練琴計時器面板 -->
+    <section id="timer-panel" class="w-full max-w-xl hidden mb-3.5 bg-oatmeal-50/95 border-2 border-forest-300 rounded-2xl p-3.5 shadow-soft animate-bubble">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl">⏳</span>
+                <div>
+                    <div class="text-[11px] font-bold text-forest-500">專注練琴計時器</div>
+                    <div id="timer-display" class="text-xl sm:text-2xl font-black text-forest-700 font-mono tracking-wider">15:00</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="setTimerMinutes(10)" class="px-2.5 py-1 rounded-lg bg-oatmeal-200 hover:bg-forest-100 text-xs font-bold text-forest-700 cursor-pointer">10分</button>
+                <button onclick="setTimerMinutes(15)" class="px-2.5 py-1 rounded-lg bg-oatmeal-200 hover:bg-forest-100 text-xs font-bold text-forest-700 cursor-pointer">15分</button>
+                <button onclick="setTimerMinutes(20)" class="px-2.5 py-1 rounded-lg bg-oatmeal-200 hover:bg-forest-100 text-xs font-bold text-forest-700 cursor-pointer">20分</button>
+                <button onclick="setTimerMinutes(30)" class="px-2.5 py-1 rounded-lg bg-oatmeal-200 hover:bg-forest-100 text-xs font-bold text-forest-700 cursor-pointer">30分</button>
+                <button id="timer-start-btn" onclick="toggleTimerRunning()" class="ml-1 px-3.5 py-1.5 rounded-xl bg-forest-500 hover:bg-forest-600 text-oatmeal-50 text-xs sm:text-sm font-black shadow-xs cursor-pointer">
+                    ▶ 開始
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主集點卡容器 -->
     <main class="w-full max-w-xl bg-oatmeal-50 rounded-[2rem] border-2 border-oatmeal-300 shadow-card p-5 sm:p-8 relative overflow-hidden">
         
-        <!-- 裝飾性紙膠帶 (Washi Tape) -->
+        <!-- 裝飾性紙膠帶 -->
         <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-forest-200/70 rotate-1 rounded-sm border-x border-dashed border-forest-400/40 pointer-events-none"></div>
 
         <!-- 卡片標題區 -->
         <div class="text-center mt-1 mb-5 relative">
-            <div class="inline-flex items-center justify-center gap-2 bg-forest-100 text-forest-700 px-4 py-1 rounded-full text-xs sm:text-sm font-bold mb-2">
+            <div class="inline-flex items-center justify-center gap-2 bg-forest-100 text-forest-700 px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold mb-2">
                 <span>🌿 每日練琴小習慣</span>
                 <span>•</span>
-                <span>每格 +1 張貼紙</span>
+                <span id="completed-cards-badge">已完成 0 本集點冊</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-black text-forest-700 tracking-wide flex items-center justify-center gap-2">
                 <span class="animate-float inline-block">🎹</span>
-                <span>鋼琴練習集點卡</span>
+                <span id="card-main-title">鋼琴練習集點卡</span>
                 <span class="animate-float inline-block" style="animation-delay: 0.8s;">🎵</span>
             </h1>
-            <p class="text-forest-500 text-xs sm:text-sm mt-1 font-medium">
-                每次專心練琴後蓋個章，記錄日期並收集可愛貼紙！
-            </p>
+
+            <!-- 目標小禮物顯示條 (點擊可修改) -->
+            <button onclick="openSettingsModal()" class="mt-2 inline-flex items-center gap-1.5 bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/50 text-forest-700 px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">
+                <span>🎁 集滿獎勵：</span>
+                <span id="reward-goal-text" class="text-terracotta-500 font-black">自選可愛貼紙或小禮物</span>
+                <span class="text-[11px] opacity-60">✏️</span>
+            </button>
         </div>
 
         <!-- 貼紙收集冊與進度儀表板 -->
         <div class="bg-forest-50 rounded-2xl p-4 sm:p-5 border border-forest-200 mb-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <!-- 本輪收集貼紙張數 -->
             <div class="flex items-center gap-3.5 w-full sm:w-auto justify-center sm:justify-start">
                 <div id="sticker-icon-box" class="w-12 h-12 rounded-2xl bg-gold-400/20 border-2 border-gold-400 flex items-center justify-center text-2xl shadow-inner shrink-0">
                     🎟️
@@ -222,11 +228,10 @@
                 </div>
             </div>
 
-            <!-- 進度條與格數顯示 -->
             <div class="w-full sm:w-44 flex flex-col gap-1.5">
                 <div class="flex justify-between items-center text-xs font-bold text-forest-600">
                     <span>練習進度</span>
-                    <span id="progress-text">0 / 10 次</span>
+                    <span id="progress-text">0% (0/10)</span>
                 </div>
                 <div class="w-full h-3.5 bg-oatmeal-200 rounded-full overflow-hidden p-0.5 border border-oatmeal-300">
                     <div id="progress-bar" class="h-full bg-forest-500 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
@@ -234,13 +239,13 @@
             </div>
         </div>
 
-        <!-- 集點卡格子網格區 (每個印章下方自動顯示當天日期) -->
-        <div id="stamp-grid" class="grid grid-cols-5 gap-2 sm:gap-3 mb-5">
-            <!-- 由 JavaScript 動態生成集點格子 -->
+        <!-- 集點卡格子網格區 -->
+        <div id="stamp-grid" class="grid grid-cols-5 gap-2 sm:gap-3 mb-4">
+            <!-- 由 JavaScript 動態生成 -->
         </div>
 
-        <!-- 語音鼓勵小語氣泡顯示區 (同步呈現朗讀內容) -->
-        <div id="voice-bubble-wrapper" class="min-h-[44px] flex items-center justify-center mb-4">
+        <!-- 語音鼓勵小語氣泡顯示區 -->
+        <div id="voice-bubble-wrapper" class="min-h-[42px] flex items-center justify-center mb-3.5">
             <div id="voice-bubble" class="hidden items-center gap-2 bg-oatmeal-100 border border-forest-300 text-forest-700 px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold shadow-xs animate-bubble">
                 <span class="text-base">🗣️</span>
                 <span id="voice-bubble-text">寶貝太棒了！</span>
@@ -249,21 +254,19 @@
 
         <!-- 互動按鈕區 -->
         <div class="flex flex-col items-center gap-3">
-            <!-- 主要行動按鈕：完成今日練習 -->
-            <button id="complete-btn" onclick="addStamp(event)" class="w-full py-4 px-6 bg-forest-500 hover:bg-forest-600 active:translate-y-1 text-oatmeal-50 font-black text-lg sm:text-xl rounded-2xl shadow-btn active:shadow-btn-active transition-all duration-150 flex items-center justify-center gap-2.5 cursor-pointer select-none">
+            <button id="complete-btn" onclick="addStamp(event)" class="w-full py-4 px-6 bg-forest-500 hover:bg-forest-600 active:translate-y-1 text-oatmeal-50 font-black text-lg sm:text-xl rounded-2xl shadow-btn active:shadow-btn-active transition-all duration-150 flex items-center justify-center gap-2.5 cursor-pointer select-none disabled:opacity-60 disabled:pointer-events-none">
                 <span class="text-2xl">🎹</span>
                 <span>完成今日練習！(+1 張貼紙)</span>
             </button>
 
-            <!-- 次要操作按鈕：復原上一步 & 重置集點卡 -->
             <div class="w-full flex items-center justify-between pt-1.5 px-1 text-xs sm:text-sm">
                 <button id="undo-btn" onclick="undoStamp()" class="text-forest-500 hover:text-forest-700 font-bold py-1.5 px-3 rounded-xl hover:bg-oatmeal-200/60 transition flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
                     <span>↩️</span>
                     <span>復原上一步</span>
                 </button>
 
-                <span id="ios-audio-hint" class="text-forest-400 text-[11px] sm:text-xs font-medium text-center">
-                    點擊蓋章享音效與語音鼓勵 ✨
+                <span class="text-forest-400 text-[11px] sm:text-xs font-medium text-center">
+                    點已蓋印章可寫練琴筆記 ✏️
                 </span>
 
                 <button id="reset-btn" onclick="askResetCard()" class="text-terracotta-500 hover:text-terracotta-400 font-bold py-1.5 px-3 rounded-xl hover:bg-oatmeal-200/60 transition flex items-center gap-1 cursor-pointer">
@@ -284,7 +287,6 @@
     <!-- ========================================== -->
     <div id="congrats-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-700/50 backdrop-blur-sm">
         <div class="bg-oatmeal-50 border-4 border-forest-400 rounded-[2rem] max-w-md w-full p-6 sm:p-8 text-center shadow-2xl relative animate-modal">
-            <!-- 頂部皇冠/獎盃圖示 -->
             <div class="w-20 h-20 mx-auto -mt-14 mb-3 bg-gold-400 rounded-full border-4 border-oatmeal-50 flex items-center justify-center text-4xl shadow-lg">
                 🏆
             </div>
@@ -297,20 +299,22 @@
                 恭喜過關！太棒了！
             </h2>
 
-            <p id="encourage-msg" class="text-forest-600 text-sm sm:text-base font-medium mb-5 leading-relaxed">
+            <p id="encourage-msg" class="text-forest-600 text-sm sm:text-base font-medium mb-4 leading-relaxed">
                 你完成了所有的鋼琴練習目標！堅持不懈的你閃閃發光，這份努力最值得獎勵！
             </p>
 
-            <!-- 獲得貼紙展示框 -->
+            <!-- 獲得貼紙與目標獎勵展示框 -->
             <div class="bg-forest-50 border-2 border-dashed border-forest-300 rounded-2xl p-4 mb-6">
                 <div class="text-xs font-bold text-forest-500 mb-1">本次累積獲得獎勵貼紙</div>
-                <div class="text-3xl sm:text-4xl font-black text-terracotta-500 flex items-center justify-center gap-1.5">
+                <div class="text-2xl sm:text-3xl font-black text-terracotta-500 flex items-center justify-center gap-1.5 mb-2">
                     <span>🌟</span>
                     <span>共 <span id="modal-earned-stickers">10</span> 張貼紙</span>
                 </div>
+                <div class="inline-block bg-gold-400/20 text-forest-700 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full">
+                    🎁 可兌換：<span id="modal-reward-goal">自選可愛貼紙或小禮物</span>
+                </div>
             </div>
 
-            <!-- 按鈕區 -->
             <div class="flex flex-col sm:flex-row gap-2.5">
                 <button onclick="startNewRound()" class="flex-1 py-3.5 px-5 bg-forest-500 hover:bg-forest-600 text-oatmeal-50 font-black text-base rounded-2xl shadow-btn active:translate-y-1 active:shadow-btn-active transition flex items-center justify-center gap-2 cursor-pointer">
                     <span>🌱</span>
@@ -324,9 +328,80 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 彈窗 2：自訂確認對話框 (取代原生 confirm)      -->
+    <!-- 彈窗 2：個人化設定彈窗 (名字、獎勵目標、格數)   -->
     <!-- ========================================== -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-700/40 backdrop-blur-xs">
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-700/45 backdrop-blur-sm">
+        <div class="bg-oatmeal-50 border-2 border-oatmeal-300 rounded-3xl max-w-md w-full p-6 shadow-xl animate-modal">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-black text-forest-700 flex items-center gap-2">
+                    <span>⚙️</span>
+                    <span>集點卡專屬設定</span>
+                </h3>
+                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-oatmeal-200 text-forest-600 font-bold hover:bg-oatmeal-300 cursor-pointer">✕</button>
+            </div>
+
+            <div class="space-y-4 text-left">
+                <div>
+                    <label class="block text-xs font-bold text-forest-600 mb-1">🎹 小鋼琴家名字（選填）</label>
+                    <input id="input-kid-name" type="text" maxlength="12" placeholder="例如：小美、樂樂（留空顯示預設標題）" class="w-full px-3.5 py-2.5 rounded-xl bg-oatmeal-100 border border-oatmeal-300 text-forest-700 font-bold text-sm focus:outline-none focus:border-forest-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-forest-600 mb-1">🎁 集滿目標小獎勵</label>
+                    <input id="input-reward-goal" type="text" maxlength="24" placeholder="例如：冰淇淋一支、新貼紙書" class="w-full px-3.5 py-2.5 rounded-xl bg-oatmeal-100 border border-oatmeal-300 text-forest-700 font-bold text-sm focus:outline-none focus:border-forest-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-forest-600 mb-1.5">🎯 集點卡目標格數</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="opt-slots-10" onclick="selectSettingSlots(10)" class="py-2.5 rounded-xl border-2 font-black text-sm transition cursor-pointer">
+                            10 格（標準挑戰）
+                        </button>
+                        <button type="button" id="opt-slots-12" onclick="selectSettingSlots(12)" class="py-2.5 rounded-xl border-2 font-black text-sm transition cursor-pointer">
+                            12 格（進階挑戰）
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex gap-2.5">
+                <button onclick="closeSettingsModal()" class="flex-1 py-2.5 rounded-xl bg-oatmeal-200 hover:bg-oatmeal-300 text-forest-700 font-bold text-sm cursor-pointer">取消</button>
+                <button onclick="saveSettingsModal()" class="flex-1 py-2.5 rounded-xl bg-forest-500 hover:bg-forest-600 text-oatmeal-50 font-black text-sm shadow-sm cursor-pointer">儲存設定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 彈窗 3：單格練琴小筆記彈窗                     -->
+    <!-- ========================================== -->
+    <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-700/45 backdrop-blur-sm">
+        <div class="bg-oatmeal-50 border-2 border-oatmeal-300 rounded-3xl max-w-sm w-full p-6 shadow-xl animate-modal text-center">
+            <div id="note-modal-badge" class="inline-block bg-forest-100 text-forest-700 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                第 1 次練習 • 12/06
+            </div>
+            <h3 class="text-lg font-black text-forest-700 mb-1">今日練琴小紀錄 🎵</h3>
+            <p class="text-xs text-forest-500 mb-4">記下今天練習的曲目或給自己的小鼓勵吧！</p>
+
+            <!-- 快速標籤 -->
+            <div class="flex flex-wrap justify-center gap-1.5 mb-3">
+                <button type="button" onclick="appendQuickTag('⭐ 超專心')" class="px-2.5 py-1 rounded-full bg-gold-400/20 hover:bg-gold-400/35 text-forest-700 text-xs font-bold cursor-pointer">⭐ 超專心</button>
+                <button type="button" onclick="appendQuickTag('🎶 雙手合奏')" class="px-2.5 py-1 rounded-full bg-forest-100 hover:bg-forest-200 text-forest-700 text-xs font-bold cursor-pointer">🎶 雙手合奏</button>
+                <button type="button" onclick="appendQuickTag('🎹 音階練習')" class="px-2.5 py-1 rounded-full bg-terracotta-400/20 hover:bg-terracotta-400/35 text-forest-700 text-xs font-bold cursor-pointer">🎹 音階練習</button>
+            </div>
+
+            <input id="input-stamp-note" type="text" maxlength="25" placeholder="例如：小星星變奏曲彈完 3 遍！" class="w-full px-3.5 py-2.5 rounded-xl bg-oatmeal-100 border border-oatmeal-300 text-forest-700 font-bold text-sm text-center focus:outline-none focus:border-forest-500 mb-4">
+
+            <div class="flex gap-2.5">
+                <button onclick="closeNoteModal()" class="flex-1 py-2.5 rounded-xl bg-oatmeal-200 hover:bg-oatmeal-300 text-forest-700 font-bold text-sm cursor-pointer">關閉</button>
+                <button onclick="saveStampNote()" class="flex-1 py-2.5 rounded-xl bg-forest-500 hover:bg-forest-600 text-oatmeal-50 font-black text-sm cursor-pointer">儲存筆記</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 彈窗 4：自訂確認對話框                        -->
+    <!-- ========================================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-700/45 backdrop-blur-sm">
         <div class="bg-oatmeal-50 border-2 border-oatmeal-300 rounded-3xl max-w-sm w-full p-6 text-center shadow-xl animate-modal">
             <div class="text-3xl mb-2">🌿</div>
             <h3 id="confirm-title" class="text-lg font-black text-forest-700 mb-2">確定要重置嗎？</h3>
@@ -353,10 +428,9 @@
         // ==========================================
         // 1. 狀態管理與設定常數
         // ==========================================
-        const REWARD_PER_STAMP = 1; // 每次完成任務獲得 1 張貼紙
-        const STORAGE_KEY = 'piano_practice_sticker_card_v3';
+        const REWARD_PER_STAMP = 1;
+        const STORAGE_KEY = 'piano_practice_sticker_card_v4';
 
-        // 可愛的鋼琴與音符印章圖示庫 (精緻 SVG 與 Emoji 組合)
         const STAMP_ICONS = [
             {
                 id: 'piano-svg',
@@ -413,9 +487,8 @@
             }
         ];
 
-        // 10 句專屬中文語音鼓勵金句 (貼紙獎勵版)
         const VOICE_ENCOURAGEMENTS = [
-            "寶貝太棒了，獲得一張可愛貼紙！",
+            "太棒了，獲得一張可愛貼紙！",
             "手指越來越靈活囉，送你一張小貼紙！",
             "今天的琴聲真好聽，貼紙收集又多一張囉！",
             "耶！又集到一張專屬鋼琴貼紙啦！",
@@ -427,7 +500,6 @@
             "真棒！再接再厲，很快就能集滿所有貼紙啦！"
         ];
 
-        // 過關彈窗長句鼓勵小語庫
         const MODAL_ENCOURAGE_MESSAGES = [
             "你完成了所有的鋼琴練習目標！堅持不懈的你閃閃發光，快把這份貼紙獎勵收進收集冊吧！",
             "叮咚！美好的琴聲來自每一天的累積，恭喜你成功集滿本輪所有可愛貼紙！",
@@ -435,22 +507,21 @@
             "每一次坐在鋼琴前的專注，都讓你離音樂夢想更近一步。為超棒的自己拍拍手！"
         ];
 
-        // 應用程式狀態
         let state = {
-            totalSlots: 10,           // 預設 10 格 (可切換 10 或 12)
-            stamps: [],               // 陣列儲存: { iconIndex, rotation, dateStr, timestamp }
-            lifetimeStickers: 0,      // 歷史累計總貼紙張數
-            soundEnabled: true        // 是否開啟音效與語音
+            kidName: '',
+            rewardGoal: '自選可愛貼紙或小禮物',
+            totalSlots: 10,
+            stamps: [],
+            lifetimeStickers: 0,
+            completedCardsCount: 0,
+            streakDays: 0,
+            lastPracticeIsoDate: '',
+            soundEnabled: true
         };
 
         // ==========================================
-        // 2. 解鎖 iOS 靜音機制 & Web Audio API 音效引擎
+        // 2. 日期與連續天數計算工具
         // ==========================================
-        let audioCtx = null;
-        let isAudioUnlocked = false;
-        let cachedZhVoice = null;
-
-        // 取得當天日期格式 (MM/DD)
         function getTodayFormatted() {
             const now = new Date();
             const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -458,21 +529,39 @@
             return `${month}/${day}`;
         }
 
-        // 解鎖 iOS Safari Web Audio API 與 SpeechSynthesis 限制
+        function getTodayIsoDate(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function refreshStreakValidity() {
+            const today = getTodayIsoDate(0);
+            const yesterday = getTodayIsoDate(-1);
+            if (state.lastPracticeIsoDate && state.lastPracticeIsoDate !== today && state.lastPracticeIsoDate !== yesterday) {
+                state.streakDays = 0;
+            }
+        }
+
+        // ==========================================
+        // 3. Web Audio API 音效引擎 (iOS 完整解鎖)
+        // ==========================================
+        let audioCtx = null;
+        let isAudioUnlocked = false;
+        let cachedZhVoice = null;
+
         function unlockIOSAudio() {
             try {
-                // 1. 建立或喚醒 AudioContext
                 if (!audioCtx) {
                     const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContext) {
-                        audioCtx = new AudioContext();
-                    }
+                    if (AudioContext) audioCtx = new AudioContext();
                 }
                 if (audioCtx && audioCtx.state === 'suspended') {
                     audioCtx.resume();
                 }
-
-                // 2. 播放一段極短的無聲緩衝區以真正解鎖 iOS 硬體音訊通道
                 if (audioCtx && !isAudioUnlocked) {
                     const buffer = audioCtx.createBuffer(1, 1, 22050);
                     const source = audioCtx.createBufferSource();
@@ -481,22 +570,18 @@
                     source.start(0);
                     isAudioUnlocked = true;
                 }
-
-                // 3. 預先載入並喚醒 iOS 語音合成引擎
                 if ('speechSynthesis' in window) {
                     loadPreferredChineseVoice();
                 }
             } catch (e) {
-                console.warn('iOS 音訊解鎖處理:', e);
+                console.warn('音訊解鎖處理:', e);
             }
         }
 
-        // 綁定全域首次觸控/點擊自動解鎖 iOS 靜音
         ['touchstart', 'touchend', 'click', 'keydown'].forEach(evt => {
             window.addEventListener(evt, unlockIOSAudio, { once: true, passive: true });
         });
 
-        // 清脆「啵啵」按鍵音效 (Bubble Pop Sound)
         function playPopSound() {
             if (!state.soundEnabled) return;
             unlockIOSAudio();
@@ -508,7 +593,6 @@
                 const gain = audioCtx.createGain();
 
                 osc.type = 'sine';
-                // 頻率快速上揚營造水滴氣泡「啵」一聲的 Q 彈感
                 osc.frequency.setValueAtTime(360, now);
                 osc.frequency.exponentialRampToValueAtTime(920, now + 0.085);
 
@@ -518,15 +602,11 @@
 
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
-
                 osc.start(now);
                 osc.stop(now + 0.12);
-            } catch (e) {
-                console.warn('啵啵音效播放失敗:', e);
-            }
+            } catch (e) {}
         }
 
-        // 彈奏單一鋼琴音符 (溫暖三角鋼琴音色模擬)
         function playPianoNote(freq, delay = 0, duration = 0.75) {
             if (!state.soundEnabled) return;
             unlockIOSAudio();
@@ -559,25 +639,20 @@
                 osc2.start(now);
                 osc1.stop(now + duration);
                 osc2.stop(now + duration);
-            } catch (e) {
-                console.warn('鋼琴音符播放受限:', e);
-            }
+            } catch (e) {}
         }
 
-        // C 大調上行音階
         const C_MAJOR_SCALE = [
             261.63, 293.66, 329.63, 349.23, 392.00, 440.00,
             493.88, 523.25, 587.33, 659.25, 698.46, 783.99
         ];
 
         function playStampSound(stepIndex) {
-            // 先響清脆啵啵聲，0.06秒後緊接鋼琴音階
             playPopSound();
             const noteFreq = C_MAJOR_SCALE[stepIndex % C_MAJOR_SCALE.length];
             playPianoNote(noteFreq, 0.06, 0.75);
         }
 
-        // 過關歡呼聲 + 華麗鋼琴勝利琶音 (Web Audio API 合成歡呼喝采與掌聲)
         function playVictoryCheeringAndFanfare() {
             if (!state.soundEnabled) return;
             unlockIOSAudio();
@@ -585,20 +660,14 @@
 
             try {
                 const now = audioCtx.currentTime;
-
-                // 1. 華麗鋼琴勝利大琶音
                 const chord = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
-                chord.forEach((freq, idx) => {
-                    playPianoNote(freq, idx * 0.08, 1.4);
-                });
+                chord.forEach((freq, idx) => playPianoNote(freq, idx * 0.08, 1.4));
 
-                // 2. 合成熱鬧歡呼聲與掌聲 (粉紅噪音 + 帶通濾波調變模擬群眾喝采)
                 const cheerDuration = 2.4;
                 const bufferSize = Math.floor(audioCtx.sampleRate * cheerDuration);
                 const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
                 const data = noiseBuffer.getChannelData(0);
 
-                // 產生自然粉紅噪音並加入細微拍手顆粒感
                 let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
                 for (let i = 0; i < bufferSize; i++) {
                     const white = Math.random() * 2 - 1;
@@ -611,7 +680,6 @@
                     const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
                     b6 = white * 0.115926;
 
-                    // 加入掌聲起伏調變
                     const clapMod = 0.65 + 0.35 * Math.sin(i / (audioCtx.sampleRate * 0.035));
                     data[i] = pink * clapMod;
                 }
@@ -619,7 +687,6 @@
                 const noiseSource = audioCtx.createBufferSource();
                 noiseSource.buffer = noiseBuffer;
 
-                // 帶通濾波器塑造溫暖歡呼人聲共振峰
                 const bandpass = audioCtx.createBiquadFilter();
                 bandpass.type = 'bandpass';
                 bandpass.frequency.setValueAtTime(950, now);
@@ -640,23 +707,19 @@
                 noiseSource.start(now);
                 noiseSource.stop(now + cheerDuration);
 
-                // 3. 歡呼聲中的高音小號/鈴聲慶祝雙音 (「耶～！」的上揚歡樂音)
                 playPianoNote(783.99, 0.15, 0.35);
                 playPianoNote(1046.50, 0.32, 0.9);
-            } catch (e) {
-                console.warn('歡呼音效播放受限:', e);
-            }
+            } catch (e) {}
         }
 
         // ==========================================
-        // 3. 中文語音朗讀鼓勵系統 (Web Speech API)
+        // 4. 中文語音朗讀鼓勵系統 (防 iOS 掛起優化)
         // ==========================================
         function loadPreferredChineseVoice() {
             if (!('speechSynthesis' in window)) return null;
             const voices = window.speechSynthesis.getVoices();
             if (!voices || voices.length === 0) return null;
 
-            // 優先尋找台灣繁體中文 (zh-TW) 溫柔語音 (如 Meijia / Google 國語)
             cachedZhVoice =
                 voices.find(v => v.lang === 'zh-TW' && (v.name.includes('Meijia') || v.name.includes('Google') || v.name.includes('HsiaoChen'))) ||
                 voices.find(v => v.lang === 'zh-TW') ||
@@ -673,7 +736,6 @@
         let bubbleTimer = null;
 
         function speakEncouragement(customText = null) {
-            // 隨機挑選一句不與上次重複的專屬鼓勵語
             let textToSpeak = customText;
             if (!textToSpeak) {
                 let idx = Math.floor(Math.random() * VOICE_ENCOURAGEMENTS.length);
@@ -681,35 +743,32 @@
                     idx = (idx + 1) % VOICE_ENCOURAGEMENTS.length;
                 }
                 lastSpokenIndex = idx;
-                textToSpeak = VOICE_ENCOURAGEMENTS[idx];
+                const prefix = state.kidName.trim() ? `${state.kidName.trim()}` : '寶貝';
+                textToSpeak = `${prefix}${VOICE_ENCOURAGEMENTS[idx]}`;
             }
 
-            // 同步顯示在卡片下方的可愛語音氣泡框
             showVoiceBubble(textToSpeak);
 
             if (!state.soundEnabled || !('speechSynthesis' in window)) return;
 
             try {
-                // 取消前一句尚未念完的語音，避免排隊延遲
+                if (window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                }
                 window.speechSynthesis.cancel();
 
                 const utterance = new SpeechSynthesisUtterance(textToSpeak);
                 const voice = cachedZhVoice || loadPreferredChineseVoice();
-                if (voice) {
-                    utterance.voice = voice;
-                }
+                if (voice) utterance.voice = voice;
                 utterance.lang = 'zh-TW';
-                utterance.rate = 1.05;  // 略為輕快有活力
-                utterance.pitch = 1.15; // 溫柔親切的音調
+                utterance.rate = 1.05;
+                utterance.pitch = 1.15;
                 utterance.volume = 1.0;
 
-                // 稍微延遲 180ms 讓按鍵啵啵聲與鋼琴音先出來，聽感更和諧
                 setTimeout(() => {
                     window.speechSynthesis.speak(utterance);
                 }, 180);
-            } catch (e) {
-                console.warn('語音朗讀受限:', e);
-            }
+            } catch (e) {}
         }
 
         function showVoiceBubble(text) {
@@ -719,7 +778,7 @@
 
             bubble.classList.remove('hidden', 'animate-bubble');
             bubble.classList.add('inline-flex');
-            void bubble.offsetWidth; // 重新觸發動畫
+            void bubble.offsetWidth;
             bubble.classList.add('animate-bubble');
 
             clearTimeout(bubbleTimer);
@@ -730,15 +789,12 @@
         }
 
         // ==========================================
-        // 4. 彩帶火花粒子特效系統
+        // 5. 彩帶火花粒子特效
         // ==========================================
         const MORANDI_CONFETTI_COLORS = ['#4A6B53', '#8FA896', '#D48C70', '#E5B95C', '#FAF8F5'];
 
-        // 按下按鈕時噴發小火花與彩帶
         function fireButtonSparks(originX = 0.5, originY = 0.72) {
             if (typeof confetti !== 'function') return;
-
-            // 彩色紙花小噴發
             confetti({
                 particleCount: 28,
                 spread: 60,
@@ -748,8 +804,6 @@
                 origin: { x: originX, y: originY },
                 colors: MORANDI_CONFETTI_COLORS
             });
-
-            // 金色星光小火花
             confetti({
                 particleCount: 12,
                 spread: 45,
@@ -761,63 +815,114 @@
             });
         }
 
-        // 集滿達標時：全螢幕盛大彩帶煙火大噴發
         function fireGrandCelebrationConfetti() {
             if (typeof confetti !== 'function') return;
-
-            // 第一波：左右兩側雙管齊下大噴發
             confetti({
-                particleCount: 70,
-                angle: 60,
-                spread: 70,
-                startVelocity: 45,
-                origin: { x: 0.08, y: 0.75 },
-                colors: MORANDI_CONFETTI_COLORS
+                particleCount: 70, angle: 60, spread: 70, startVelocity: 45,
+                origin: { x: 0.08, y: 0.75 }, colors: MORANDI_CONFETTI_COLORS
             });
             confetti({
-                particleCount: 70,
-                angle: 120,
-                spread: 70,
-                startVelocity: 45,
-                origin: { x: 0.92, y: 0.75 },
-                colors: MORANDI_CONFETTI_COLORS
+                particleCount: 70, angle: 120, spread: 70, startVelocity: 45,
+                origin: { x: 0.92, y: 0.75 }, colors: MORANDI_CONFETTI_COLORS
             });
-
-            // 第二波：中央高空綻放煙火
             setTimeout(() => {
                 confetti({
-                    particleCount: 95,
-                    spread: 115,
-                    startVelocity: 38,
-                    scalar: 1.05,
-                    origin: { x: 0.5, y: 0.42 },
-                    colors: MORANDI_CONFETTI_COLORS
+                    particleCount: 95, spread: 115, startVelocity: 38, scalar: 1.05,
+                    origin: { x: 0.5, y: 0.42 }, colors: MORANDI_CONFETTI_COLORS
                 });
             }, 280);
-
-            // 第三波：金色火花雨灑落
             setTimeout(() => {
                 confetti({
-                    particleCount: 60,
-                    spread: 140,
-                    startVelocity: 30,
-                    gravity: 0.85,
-                    origin: { x: 0.5, y: 0.25 },
-                    colors: ['#E5B95C', '#4A6B53', '#D48C70', '#FAF8F5']
+                    particleCount: 60, spread: 140, startVelocity: 30, gravity: 0.85,
+                    origin: { x: 0.5, y: 0.25 }, colors: ['#E5B95C', '#4A6B53', '#D48C70', '#FAF8F5']
                 });
             }, 620);
         }
 
         // ==========================================
-        // 5. 本地儲存 (LocalStorage)
+        // 6. 內建專注練琴倒數計時器
+        // ==========================================
+        let timerSecondsLeft = 15 * 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function toggleTimerPanel() {
+            playPopSound();
+            const panel = document.getElementById('timer-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function setTimerMinutes(mins) {
+            playPopSound();
+            stopTimer();
+            timerSecondsLeft = mins * 60;
+            updateTimerUI();
+            showToast(`⏱️ 已設定倒數 ${mins} 分鐘`);
+        }
+
+        function toggleTimerRunning() {
+            unlockIOSAudio();
+            playPopSound();
+            if (isTimerRunning) {
+                stopTimer();
+            } else {
+                if (timerSecondsLeft <= 0) timerSecondsLeft = 15 * 60;
+                isTimerRunning = true;
+                updateTimerUI();
+                timerInterval = setInterval(() => {
+                    timerSecondsLeft--;
+                    updateTimerUI();
+                    if (timerSecondsLeft <= 0) {
+                        stopTimer();
+                        playPianoNote(523.25, 0, 0.35);
+                        playPianoNote(659.25, 0.2, 0.35);
+                        playPianoNote(783.99, 0.4, 0.8);
+                        speakEncouragement("練琴時間到囉！表現超棒，快來蓋一個可愛印章吧！");
+                        showToast("⏰ 練琴時間到！快點擊下方按鈕蓋章！");
+                    }
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            updateTimerUI();
+        }
+
+        function updateTimerUI() {
+            const mins = String(Math.floor(timerSecondsLeft / 60)).padStart(2, '0');
+            const secs = String(timerSecondsLeft % 60).padStart(2, '0');
+            const formatted = `${mins}:${secs}`;
+
+            document.getElementById('timer-display').textContent = formatted;
+            const headerLabel = document.getElementById('header-timer-label');
+            headerLabel.textContent = isTimerRunning ? formatted : '計時';
+
+            const startBtn = document.getElementById('timer-start-btn');
+            if (isTimerRunning) {
+                startBtn.textContent = '⏸ 暫停';
+                startBtn.classList.remove('bg-forest-500', 'hover:bg-forest-600');
+                startBtn.classList.add('bg-terracotta-500', 'hover:bg-terracotta-400');
+            } else {
+                startBtn.textContent = '▶ 開始';
+                startBtn.classList.add('bg-forest-500', 'hover:bg-forest-600');
+                startBtn.classList.remove('bg-terracotta-500', 'hover:bg-terracotta-400');
+            }
+        }
+
+        // ==========================================
+        // 7. 本地儲存 (LocalStorage + 舊版相容遷移)
         // ==========================================
         function loadState() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEY);
+                const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('piano_practice_sticker_card_v3');
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     state = { ...state, ...parsed };
                 }
+                refreshStreakValidity();
             } catch (e) {
                 console.error('讀取儲存資料失敗:', e);
             }
@@ -832,7 +937,7 @@
         }
 
         // ==========================================
-        // 6. 畫面渲染與互動邏輯
+        // 8. 畫面渲染與互動邏輯
         // ==========================================
         function render(animateLastIndex = -1) {
             const gridEl = document.getElementById('stamp-grid');
@@ -841,39 +946,44 @@
             const progressTextEl = document.getElementById('progress-text');
             const progressBarEl = document.getElementById('progress-bar');
             const lifetimeStickersEl = document.getElementById('total-lifetime-stickers');
+            const streakCountEl = document.getElementById('streak-count');
+            const completedCardsBadge = document.getElementById('completed-cards-badge');
             const gridCountLabel = document.getElementById('grid-count-label');
+            const mainTitleEl = document.getElementById('card-main-title');
+            const rewardGoalEl = document.getElementById('reward-goal-text');
             const undoBtn = document.getElementById('undo-btn');
             const completeBtn = document.getElementById('complete-btn');
 
-            // 計算數值
             const currentCount = state.stamps.length;
             const currentStickers = currentCount * REWARD_PER_STAMP;
             const targetStickers = state.totalSlots * REWARD_PER_STAMP;
-            const percentage = Math.min(100, (currentCount / state.totalSlots) * 100);
+            const percentage = Math.min(100, Math.round((currentCount / state.totalSlots) * 100));
 
-            // 更新頂部與儀表板資訊
+            mainTitleEl.textContent = state.kidName.trim()
+                ? `${state.kidName.trim()}的鋼琴集點卡`
+                : '鋼琴練習集點卡';
+            rewardGoalEl.textContent = state.rewardGoal.trim() || '自選可愛貼紙或小禮物';
+
             currentStickersEl.textContent = currentStickers;
             targetStickersEl.textContent = targetStickers;
-            progressTextEl.textContent = `${currentCount} / ${state.totalSlots} 次`;
+            progressTextEl.textContent = `${percentage}% (${currentCount}/${state.totalSlots})`;
             progressBarEl.style.width = `${percentage}%`;
             lifetimeStickersEl.textContent = `${state.lifetimeStickers} 張`;
+            streakCountEl.textContent = `${state.streakDays} 天`;
+            completedCardsBadge.textContent = `已完成 ${state.completedCardsCount} 本集點冊`;
             gridCountLabel.textContent = `${state.totalSlots} 格`;
 
-            // 調整網格欄數 (10格用5欄，12格手機4欄/電腦6欄)
             if (state.totalSlots === 12) {
-                gridEl.className = 'grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-2.5 mb-5';
+                gridEl.className = 'grid grid-cols-4 sm:grid-cols-6 gap-2 sm:gap-2.5 mb-4';
             } else {
-                gridEl.className = 'grid grid-cols-5 gap-2 sm:gap-3 mb-5';
+                gridEl.className = 'grid grid-cols-5 gap-2 sm:gap-3 mb-4';
             }
 
-            // 更新音效與語音按鈕狀態
             document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
-            document.getElementById('sound-text').textContent = state.soundEnabled ? '語音音效開' : '靜音中';
+            document.getElementById('sound-text').textContent = state.soundEnabled ? '音效開' : '靜音中';
 
-            // 更新復原按鈕狀態
             undoBtn.disabled = currentCount === 0;
 
-            // 更新主按鈕文字與狀態
             if (currentCount >= state.totalSlots) {
                 completeBtn.innerHTML = `<span class="text-2xl">🎉</span><span>已集滿貼紙！點此開啟新一輪</span>`;
                 completeBtn.classList.remove('bg-forest-500', 'hover:bg-forest-600');
@@ -884,29 +994,30 @@
                 completeBtn.classList.remove('bg-terracotta-500', 'hover:bg-terracotta-400');
             }
 
-            // 渲染集點卡格子 (每個已蓋章圖案下方自動顯示當天日期)
             gridEl.innerHTML = '';
             for (let i = 0; i < state.totalSlots; i++) {
                 const stampData = state.stamps[i];
                 const isLastGoal = (i === state.totalSlots - 1);
+                const isNextSlot = (i === currentCount && currentCount < state.totalSlots);
                 const cell = document.createElement('button');
                 cell.type = 'button';
                 cell.setAttribute('aria-label', `第 ${i + 1} 格集點格`);
 
                 if (stampData) {
-                    // 已蓋章狀態 (上方圓形印章 + 下方當天練習日期)
                     const iconObj = STAMP_ICONS[stampData.iconIndex % STAMP_ICONS.length];
                     const animClass = (i === animateLastIndex) ? 'animate-stamp' : '';
                     const displayDate = stampData.dateStr || getTodayFormatted();
+                    const hasNote = stampData.note && stampData.note.trim().length > 0;
 
-                    cell.className = `rounded-2xl border-2 border-forest-300 bg-oatmeal-100 py-2 px-1 flex flex-col items-center justify-between relative shadow-inner transition-transform hover:scale-105 cursor-pointer group min-h-[82px] sm:min-h-[92px]`;
+                    cell.className = `rounded-2xl border-2 border-forest-300 bg-oatmeal-100 py-2 px-1 flex flex-col items-center justify-between relative shadow-inner transition-transform hover:scale-105 cursor-pointer group min-h-[84px] sm:min-h-[94px]`;
                     cell.onclick = () => {
                         playStampSound(i);
-                        showToast(`📅 ${displayDate} 完成第 ${i + 1} 次練習（${iconObj.label}）`);
+                        openNoteModal(i);
                     };
 
                     cell.innerHTML = `
                         <span class="absolute top-1 left-1.5 text-[9px] font-extrabold text-forest-400/80">#${i + 1}</span>
+                        ${hasNote ? `<span class="absolute top-1 right-1.5 text-[10px]" title="${stampData.note}">📝</span>` : ''}
                         <div style="--stamp-rot: ${stampData.rotation}deg; transform: rotate(${stampData.rotation}deg);" 
                              class="w-10 h-10 sm:w-11 sm:h-11 mt-1 rounded-full ${iconObj.bg} ${iconObj.text} flex items-center justify-center shadow-md border-2 border-dashed border-oatmeal-50/70 ${animClass}">
                             ${iconObj.html}
@@ -916,11 +1027,8 @@
                         </span>
                     `;
                 } else {
-                    // 尚未蓋章的空格狀態
-                    cell.className = `rounded-2xl border-2 border-dashed ${isLastGoal ? 'border-gold-500 bg-gold-400/10' : 'border-oatmeal-300 bg-oatmeal-100/60'} hover:border-forest-400 hover:bg-forest-50/80 py-2 px-1 flex flex-col items-center justify-center relative transition-all cursor-pointer active:scale-95 group min-h-[82px] sm:min-h-[92px]`;
-                    cell.onclick = (e) => {
-                        addStamp(e);
-                    };
+                    cell.className = `rounded-2xl border-2 border-dashed ${isLastGoal ? 'border-gold-500 bg-gold-400/10' : 'border-oatmeal-300 bg-oatmeal-100/60'} ${isNextSlot ? 'animate-next-slot border-forest-400' : ''} hover:border-forest-400 hover:bg-forest-50/80 py-2 px-1 flex flex-col items-center justify-center relative transition-all cursor-pointer active:scale-95 group min-h-[84px] sm:min-h-[94px]`;
+                    cell.onclick = (e) => addStamp(e);
 
                     cell.innerHTML = `
                         <span class="text-sm sm:text-base font-black ${isLastGoal ? 'text-gold-500' : 'text-oatmeal-300 group-hover:text-forest-400'} transition-colors">
@@ -936,12 +1044,12 @@
             }
         }
 
-        // 新增一個印章 (完成今日練習)
+        let isStampCooldown = false;
+
         function addStamp(event) {
-            // 每次點擊先執行 iOS 音訊通道喚醒
+            if (isStampCooldown) return;
             unlockIOSAudio();
 
-            // 計算彩帶火花噴發的螢幕座標位置
             let sparkX = 0.5;
             let sparkY = 0.72;
             if (event && event.currentTarget) {
@@ -950,120 +1058,89 @@
                 sparkY = (rect.top + rect.height / 2) / window.innerHeight;
             }
 
-            // 若已集滿，點擊主按鈕直接開啟新一輪
             if (state.stamps.length >= state.totalSlots) {
                 playPopSound();
                 startNewRound();
                 return;
             }
 
-            const newIndex = state.stamps.length;
+            isStampCooldown = true;
+            setTimeout(() => { isStampCooldown = false; }, 650);
 
-            // 隨機挑選一個鋼琴或音符圖示 (盡量不與上一個重複)
+            const newIndex = state.stamps.length;
             let randomIconIndex = Math.floor(Math.random() * STAMP_ICONS.length);
             if (newIndex > 0 && randomIconIndex === state.stamps[newIndex - 1].iconIndex) {
                 randomIconIndex = (randomIconIndex + 1) % STAMP_ICONS.length;
             }
 
-            // 隨機微傾角度 (-14度 ~ +14度)
             const randomRotation = Math.floor(Math.random() * 29) - 14;
             const todayStr = getTodayFormatted();
+            const todayIso = getTodayIsoDate(0);
+            const yesterdayIso = getTodayIsoDate(-1);
+
+            if (state.lastPracticeIsoDate !== todayIso) {
+                if (state.lastPracticeIsoDate === yesterdayIso) {
+                    state.streakDays += 1;
+                } else {
+                    state.streakDays = 1;
+                }
+                state.lastPracticeIsoDate = todayIso;
+            }
 
             state.stamps.push({
                 iconIndex: randomIconIndex,
                 rotation: randomRotation,
                 dateStr: todayStr,
+                isoDate: todayIso,
+                note: '',
                 timestamp: Date.now()
             });
 
-            // 歷史總貼紙同步累加
             state.lifetimeStickers += REWARD_PER_STAMP;
 
-            // 儲存並重新渲染
+            if (state.stamps.length === state.totalSlots) {
+                state.completedCardsCount += 1;
+            }
+
             saveState();
             render(newIndex);
 
-            // 貼紙圖示跳動動畫
             const stickerBox = document.getElementById('sticker-icon-box');
             stickerBox.classList.remove('animate-coin');
             void stickerBox.offsetWidth;
             stickerBox.classList.add('animate-coin');
 
-            // 判斷是否剛好集滿達標！
             if (state.stamps.length === state.totalSlots) {
-                // 1. 清脆啵啵聲 + 過關歡呼聲與華麗鋼琴和弦
                 playPopSound();
                 playVictoryCheeringAndFanfare();
-
-                // 2. 語音朗讀過關大祝賀
-                speakEncouragement(`恭喜過關！寶貝太棒了，成功集滿 ${state.totalSlots} 張可愛貼紙！`);
-
-                // 3. 集滿彩帶火花大噴發 + 跳出恭喜過關彈窗
+                const prefix = state.kidName.trim() ? `${state.kidName.trim()}` : '寶貝';
+                speakEncouragement(`恭喜過關！${prefix}太棒了，成功集滿 ${state.totalSlots} 張可愛貼紙！`);
                 fireGrandCelebrationConfetti();
-                setTimeout(() => {
-                    triggerCelebration();
-                }, 420);
+                setTimeout(triggerCelebration, 420);
             } else {
-                // 一般集點：
-                // 1. 按鍵清脆啵啵聲 + 鋼琴音階
                 playStampSound(newIndex);
-
-                // 2. 按鈕位置噴發彩帶火花
                 fireButtonSparks(sparkX, sparkY);
-
-                // 3. 中文語音隨機朗讀 10 句專屬鼓勵
                 speakEncouragement();
-
-                showToast(`✨ ${todayStr} 蓋章成功！獲得 +${REWARD_PER_STAMP} 張貼紙`);
+                showToast(`✨ ${todayStr} 蓋章成功！連續練琴第 ${state.streakDays} 天`);
             }
         }
 
-        // 復原上一步
         function undoStamp() {
             if (state.stamps.length === 0) return;
-
             playPopSound();
+
+            const wasFull = state.stamps.length === state.totalSlots;
             state.stamps.pop();
             state.lifetimeStickers = Math.max(0, state.lifetimeStickers - REWARD_PER_STAMP);
+            if (wasFull) {
+                state.completedCardsCount = Math.max(0, state.completedCardsCount - 1);
+            }
 
             saveState();
             render();
             showToast('↩️ 已復原上一個印章與貼紙');
         }
 
-        // 切換 10 格 / 12 格模式
-        function toggleGridCount() {
-            playPopSound();
-            const nextSlots = state.totalSlots === 10 ? 12 : 10;
-            if (state.stamps.length > nextSlots) {
-                showConfirm(
-                    `切換為 ${nextSlots} 格模式？`,
-                    `目前已有 ${state.stamps.length} 個印章，切換為 ${nextSlots} 格將會保留前 ${nextSlots} 個印章喔！`,
-                    () => {
-                        playPopSound();
-                        state.totalSlots = nextSlots;
-                        state.stamps = state.stamps.slice(0, nextSlots);
-                        saveState();
-                        render();
-                        closeConfirmModal();
-                        showToast(`🎯 已切換為 ${nextSlots} 格集點卡`);
-                    }
-                );
-            } else {
-                state.totalSlots = nextSlots;
-                saveState();
-                render();
-                showToast(`🎯 已切換為 ${nextSlots} 格集點卡`);
-
-                if (state.stamps.length === state.totalSlots) {
-                    playVictoryCheeringAndFanfare();
-                    fireGrandCelebrationConfetti();
-                    setTimeout(triggerCelebration, 350);
-                }
-            }
-        }
-
-        // 右上角音效與語音開關 (同時可一鍵測試並解鎖 iOS 聲音)
         function handleSoundButtonClick() {
             unlockIOSAudio();
             state.soundEnabled = !state.soundEnabled;
@@ -1073,21 +1150,113 @@
             if (state.soundEnabled) {
                 playPopSound();
                 playPianoNote(523.25, 0.06, 0.45);
-                showToast('🔊 已開啟語音與鋼琴音效（iOS 聲音已解鎖）');
+                showToast('🔊 已開啟語音與鋼琴音效');
             } else {
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                }
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
                 showToast('🔇 已切換為靜音模式');
             }
         }
 
         // ==========================================
-        // 7. 達標慶祝與彈窗控制
+        // 9. 設定彈窗 & 單格筆記彈窗 & 慶祝彈窗控制
         // ==========================================
+        let tempSettingSlots = 10;
+
+        function openSettingsModal() {
+            playPopSound();
+            document.getElementById('input-kid-name').value = state.kidName;
+            document.getElementById('input-reward-goal').value = state.rewardGoal;
+            selectSettingSlots(state.totalSlots, false);
+
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function selectSettingSlots(slots, withSound = true) {
+            if (withSound) playPopSound();
+            tempSettingSlots = slots;
+            const btn10 = document.getElementById('opt-slots-10');
+            const btn12 = document.getElementById('opt-slots-12');
+
+            if (slots === 10) {
+                btn10.className = 'py-2.5 rounded-xl border-2 border-forest-500 bg-forest-500 text-oatmeal-50 font-black text-sm transition cursor-pointer';
+                btn12.className = 'py-2.5 rounded-xl border-2 border-oatmeal-300 bg-oatmeal-100 text-forest-600 font-bold text-sm transition cursor-pointer';
+            } else {
+                btn12.className = 'py-2.5 rounded-xl border-2 border-forest-500 bg-forest-500 text-oatmeal-50 font-black text-sm transition cursor-pointer';
+                btn10.className = 'py-2.5 rounded-xl border-2 border-oatmeal-300 bg-oatmeal-100 text-forest-600 font-bold text-sm transition cursor-pointer';
+            }
+        }
+
+        function saveSettingsModal() {
+            playPopSound();
+            state.kidName = document.getElementById('input-kid-name').value.trim();
+            state.rewardGoal = document.getElementById('input-reward-goal').value.trim() || '自選可愛貼紙或小禮物';
+
+            if (state.totalSlots !== tempSettingSlots) {
+                state.totalSlots = tempSettingSlots;
+                if (state.stamps.length > tempSettingSlots) {
+                    state.stamps = state.stamps.slice(0, tempSettingSlots);
+                }
+            }
+
+            saveState();
+            render();
+            closeSettingsModal();
+            showToast('✅ 已更新集點卡專屬設定！');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let editingStampIndex = -1;
+
+        function openNoteModal(index) {
+            const stamp = state.stamps[index];
+            if (!stamp) return;
+            editingStampIndex = index;
+
+            document.getElementById('note-modal-badge').textContent = `第 ${index + 1} 次練習 • ${stamp.dateStr}`;
+            document.getElementById('input-stamp-note').value = stamp.note || '';
+
+            const modal = document.getElementById('note-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function appendQuickTag(tag) {
+            playPopSound();
+            const input = document.getElementById('input-stamp-note');
+            if (!input.value.includes(tag)) {
+                input.value = input.value ? `${input.value} ${tag}` : tag;
+            }
+        }
+
+        function saveStampNote() {
+            playPopSound();
+            if (editingStampIndex >= 0 && state.stamps[editingStampIndex]) {
+                state.stamps[editingStampIndex].note = document.getElementById('input-stamp-note').value.trim();
+                saveState();
+                render();
+                showToast('📝 已儲存今日練琴小筆記！');
+            }
+            closeNoteModal();
+        }
+
+        function closeNoteModal() {
+            editingStampIndex = -1;
+            const modal = document.getElementById('note-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
         function triggerCelebration() {
             const earned = state.totalSlots * REWARD_PER_STAMP;
             document.getElementById('modal-earned-stickers').textContent = earned;
+            document.getElementById('modal-reward-goal').textContent = state.rewardGoal;
 
             const randomMsg = MODAL_ENCOURAGE_MESSAGES[Math.floor(Math.random() * MODAL_ENCOURAGE_MESSAGES.length)];
             document.getElementById('encourage-msg').textContent = randomMsg;
@@ -1115,7 +1284,6 @@
             showToast('🌱 新的一輪鋼琴練習開始囉，加油！');
         }
 
-        // 重置集點卡確認
         function askResetCard() {
             playPopSound();
             if (state.stamps.length === 0) {
@@ -1124,7 +1292,7 @@
             }
             showConfirm(
                 '確定要重置本輪集點卡嗎？',
-                '這將會清空目前卡片上的所有印章與本輪貼紙進度喔！（右上角的歷史總貼紙仍會為你保留）',
+                '這將會清空目前卡片上的所有印章與本輪貼紙進度喔！（歷史總貼紙仍會為你保留）',
                 () => {
                     playPopSound();
                     state.stamps = [];
@@ -1154,7 +1322,6 @@
             modal.classList.remove('flex');
         }
 
-        // 輕量提示 Toast 顯示
         let toastTimer = null;
         function showToast(message) {
             const toastEl = document.getElementById('toast');
@@ -1169,9 +1336,6 @@
             }, 2400);
         }
 
-        // ==========================================
-        // 8. 頁面初始化
-        // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
             render();
